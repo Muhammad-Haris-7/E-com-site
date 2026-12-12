@@ -1,20 +1,19 @@
 {
-  "family": "e-com-task",
+  "family": "ecom-task",
   "networkMode": "bridge",
   "requiresCompatibilities": ["EC2"],
   "cpu": "512",
   "memory": "700",
-  "executionRoleArn": "arn:aws:iam::611182198012:role/ecsTaskExec",
+  "executionRoleArn": "arn:aws:iam::563524960934:role/ecsTaskExecutionRole",
   "containerDefinitions": [
     {
       "name": "app",
       "image": "<IMAGE1_NAME>",
       "essential": true,
-      "command": ["sh", "-c", "npm run db:init && node server.js"],
       "portMappings": [{ "containerPort": 3000, "hostPort": 0, "protocol": "tcp" }],
       "environment": [
         { "name": "PORT", "value": "3000" },
-        { "name": "DB_HOST", "value": "ecom-db.cjgoswk0amki.ap-south-1.rds.amazonaws.com" },
+        { "name": "DB_HOST", "value": "ecomdb.cv40wyyiocp5.ap-south-1.rds.amazonaws.com" },
         { "name": "DB_PORT", "value": "5432" },
         { "name": "DB_NAME", "value": "shop" },
         { "name": "DB_USER", "value": "appuser" },
@@ -24,9 +23,9 @@
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/e-com-task",
+          "awslogs-group": "/ecs/ecom-task",
           "awslogs-region": "ap-south-1",
-          "awslogs-stream-prefix": "app"
+          "awslogs-stream-prefix": "ecs"
         }
       }
     }
