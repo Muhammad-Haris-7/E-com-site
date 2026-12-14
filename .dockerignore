@@ -4,3 +4,10 @@ node_modules
 *.md
 *.svg
 *.txt
+.gitignore
+node_modules
+ecom-terraform
+buildspec.yml
+taskdef.json
+appspec.yaml
+imageDetail.json
